@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Retro</title>
+    <style>
+        /* Estilos Globais */
+        * {
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Container da Calculadora */
+        .calculator {
+            background-color: #bdc3c7;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 8px 8px 0px #7f8c8d, 15px 15px 20px rgba(0,0,0,0.4);
+            width: 100%;
+            max-width: 350px; /* Tamanho ideal para celular */
+            border: 4px solid #95a5a6;
+        }
+
+        /* Display LCD */
+        #display {
+            background-color: #9ead86; /* Verde LCD antigo */
+            color: #2d3436;
+            width: 100%;
+            height: 60px;
+            text-align: right;
+            padding: 10px;
+            font-size: 2rem;
+            border: inset 5px #7f8c8d;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        /* Grade de Botões */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            height: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #ecf0f1;
+            box-shadow: 0 4px #95a5a6;
+            transition: all 0.1s;
+        }
+
+        button:active {
+            box-shadow: 0 0px #95a5a6;
+            transform: translateY(4px);
+        }
+
+        /* Cores Específicas */
+        .operator {
+            background-color: #d35400;
+            color: white;
+            box-shadow: 0 4px #a04000;
+        }
+
+        .clear {
+            background-color: #c0392b;
+            color: white;
+            box-shadow: 0 4px #922b21;
+            grid-column: span 2;
+        }
+
+        .equal {
+            background-color: #27ae60;
+            color: white;
+            box-shadow: 0 4px #1e8449;
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div id="display">0</div>
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="operator" onclick="appendToDisplay('/')">/</button>
+        <button class="operator" onclick="appendToDisplay('*')">×</button>
+        
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+        <button class="operator" onclick="appendToDisplay('-')">-</button>
+        
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button class="operator" onclick="appendToDisplay('+')">+</button>
+        
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button onclick="calculate()">=</button> <button onclick="appendToDisplay('0')" style="grid-column: span 2;">0</button>
+        <button onclick="appendToDisplay('.')">.</button>
+        <button class="equal" onclick="calculate()">ENTER</button>
+    </div>
+</div>
+
+<script>
+    let displayValue = '0';
+
+    function updateDisplay() {
+        document.getElementById('display').innerText = displayValue;
+    }
+
+    function appendToDisplay(char) {
+        if (displayValue === '0' && char !== '.') {
+            displayValue = char;
+        } else {
+            displayValue += char;
+        }
+        updateDisplay();
+    }
+
+    function clearDisplay() {
+        displayValue = '0';
+        updateDisplay();
+    }
+
+    function calculate() {
+        try {
+            // Substitui '×' por '*' para o eval funcionar se necessário
+            displayValue = eval(displayValue).toString();
+        } catch (e) {
+            displayValue = 'Erro';
+        }
+        updateDisplay();
+    }
+</script>
+
+</body>
+</html>
